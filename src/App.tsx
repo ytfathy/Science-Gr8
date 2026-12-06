@@ -15,6 +15,7 @@ import { ThermalEnergyLevel } from './components/levels/ThermalEnergyLevel.js';
 import { FieldNotebookModal } from './components/FieldNotebookModal.js';
 import { CertificateModal } from './components/CertificateModal.js';
 import { MasterQuizModal } from './components/MasterQuizModal.js';
+import { ExamBuilderModal } from './components/ExamBuilderModal.js';
 import { NarrationSubtitles } from './components/NarrationSubtitles.js';
 import { QuarterTabsBar } from './components/QuarterTabsBar.js';
 import { soundFx } from './utils/audio.js';
@@ -37,6 +38,7 @@ export default function App() {
   const [isNotebookOpen, setIsNotebookOpen] = useState<boolean>(false);
   const [isCertificateOpen, setIsCertificateOpen] = useState<boolean>(false);
   const [isMasterQuizOpen, setIsMasterQuizOpen] = useState<boolean>(false);
+  const [isExamOpen, setIsExamOpen] = useState<boolean>(false);
 
   // Subtitles / Voice state
   const [subtitleText, setSubtitleText] = useState<string | null>(null);
@@ -316,6 +318,10 @@ export default function App() {
             unlockedBadgesCount={unlockedBadges.length}
             onOpenNotebook={() => setIsNotebookOpen(true)}
             onOpenCertificate={() => setIsCertificateOpen(true)}
+            onOpenExamBuilder={() => {
+              soundFx.stopSpeaking();
+              setIsExamOpen(true);
+            }}
             onOpenMasterQuiz={() => {
               if (activeQuarter !== 1) return;
               soundFx.stopSpeaking();
@@ -446,6 +452,8 @@ export default function App() {
         levelScores={levelScores}
         unlockedBadges={unlockedBadges}
       />
+
+      <ExamBuilderModal isOpen={isExamOpen} onClose={() => setIsExamOpen(false)} />
 
       {/* Quarter 1 Master Curriculum Quiz Modal (96 Qs — Quarter 1 Only) */}
       {activeQuarter === 1 && (

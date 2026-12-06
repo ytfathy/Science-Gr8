@@ -5,6 +5,7 @@
 
 import React, { useEffect } from 'react';
 import {
+  ClipboardList,
   Play,
   Sparkles,
   CheckCircle2,
@@ -41,6 +42,7 @@ interface MainMenuProps {
   onOpenNotebook: () => void;
   onOpenCertificate: () => void;
   onOpenMasterQuiz: () => void;
+  onOpenExamBuilder: () => void;
 }
 
 export const MainMenu: React.FC<MainMenuProps> = ({
@@ -54,6 +56,7 @@ export const MainMenu: React.FC<MainMenuProps> = ({
   unlockedBadgesCount,
   onOpenNotebook,
   onOpenCertificate,
+  onOpenExamBuilder,
   onOpenMasterQuiz,
 }) => {
   // Global keyboard shortcuts for active quarters (Quarter 1 & Quarter 2)
@@ -62,7 +65,8 @@ export const MainMenu: React.FC<MainMenuProps> = ({
       if (
         e.target instanceof HTMLInputElement ||
         e.target instanceof HTMLTextAreaElement ||
-        e.target instanceof HTMLButtonElement
+        e.target instanceof HTMLButtonElement ||
+        document.querySelector('[aria-modal="true"]') // a dialog (e.g. the exam) is open
       ) {
         return;
       }
@@ -246,7 +250,18 @@ export const MainMenu: React.FC<MainMenuProps> = ({
             Select an academic quarter below to access its interactive labs, field notebook, explanation videos, and curriculum quiz.
           </p>
 
-          <div className="mt-5 flex items-center justify-center">
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+            <button
+              type="button"
+              onClick={() => {
+                soundFx.playClick();
+                onOpenExamBuilder();
+              }}
+              className="px-5 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-bold text-xs sm:text-sm flex items-center gap-2 transition cursor-pointer whitespace-nowrap shadow-lg shadow-violet-900/40"
+            >
+              <ClipboardList className="w-4 h-4 shrink-0" />
+              <span>Build My Exam</span>
+            </button>
             <button
               type="button"
               onClick={() => {

@@ -1,1 +1,9 @@
 @import "tailwindcss";
+
+/* Exam report printing: print only the exam dialog, in black on white, without buttons. */
+@media print {
+  body > *:not(#exam-print-root) { display: none !important; }
+  #exam-print-root { position: static !important; background: #fff !important; backdrop-filter: none !important; }
+  #exam-print-root * { color: #111 !important; background: transparent !important; box-shadow: none !important; border-color: #ccc !important; max-height: none !important; overflow: visible !important; height: auto !important; }
+  #exam-print-root .no-print { display: none !important; }
+}
