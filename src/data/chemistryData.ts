@@ -511,6 +511,72 @@ export const Q2_LEVEL_2_QUIZ: Q2QuizItem[] = [
     correctAnswer: 0,
     explanation: 'One Cr₂(SO₄)₃ has 1 S × 3 = 3 sulfur atoms. Two formula units: 2 × 3 = 6 sulfur atoms.',
   },
+  // Classwork set: Balancing chemical equations
+  {
+    id: 'q2l2_q16',
+    question: 'Which equation is balanced?',
+    options: ['2Na + 2H₂O → 2NaOH + H₂', 'PbO₂ + 2H₂', 'SO₂ + H₂O → H₂SO₄'],
+    correctAnswer: 0,
+    explanation:
+      '2Na + 2H₂O → 2NaOH + H₂ has 2 Na, 4 H and 2 O on both sides. PbO₂ + 2H₂ has no products, and SO₂ + H₂O → H₂SO₄ has 3 O on the left but 4 O on the right.',
+  },
+  {
+    id: 'q2l2_q17',
+    question: 'How many HCl molecules do you need to balance this equation? Mg + __HCl → MgCl₂ + H₂',
+    options: ['2', '1', '3', '4'],
+    correctAnswer: 0,
+    explanation: 'The products have 2 Cl (in MgCl₂) and 2 H (in H₂), so you need 2HCl: Mg + 2HCl → MgCl₂ + H₂.',
+  },
+  {
+    id: 'q2l2_q18',
+    question: 'Is this equation balanced? Al + O₂ → 2Al₂O₃',
+    options: ['No', 'Yes'],
+    correctAnswer: 0,
+    explanation:
+      'The left side has 1 Al and 2 O, but the right side has 4 Al and 6 O. The balanced form is 4Al + 3O₂ → 2Al₂O₃.',
+  },
+  {
+    id: 'q2l2_q19',
+    question: 'Is the following equation balanced? 2C₂H₂ + 5O₂ → 4CO₂ + 2H₂O',
+    options: ['Yes', 'No'],
+    correctAnswer: 0,
+    explanation: 'Both sides have 4 C, 4 H and 10 O (left: 5 × 2; right: 4 × 2 + 2), so the equation is balanced.',
+  },
+  {
+    id: 'q2l2_q20',
+    question: 'How many Mn atoms are found in 2MnO₄?',
+    options: ['2', '1', '4', '8'],
+    correctAnswer: 0,
+    explanation: 'One MnO₄ has 1 Mn atom. The coefficient 2 doubles it: 2 × 1 = 2 Mn atoms.',
+  },
+  {
+    id: 'q2l2_q21',
+    question: 'What is the left part of a chemical equation called? (2H₂ + O₂ → 2H₂O)',
+    options: ['Reactants', 'Yields', 'Products', 'Chemical equation'],
+    correctAnswer: 0,
+    explanation: 'The substances on the left of the arrow are the reactants. The arrow means "yields", and the right side shows the products.',
+  },
+  {
+    id: 'q2l2_q22',
+    question: 'Balance this equation: H₂ + Cl₂ → HCl',
+    options: ['H₂ + Cl₂ → 2HCl', 'It is balanced.', '3H₂ + Cl₂ → 6HCl', 'H₂ + 3Cl₂ → 6HCl'],
+    correctAnswer: 0,
+    explanation: 'The left side has 2 H and 2 Cl, so the right side needs 2HCl: H₂ + Cl₂ → 2HCl.',
+  },
+  {
+    id: 'q2l2_q23',
+    question: 'How many oxygen atoms are in 2SO₄?',
+    options: ['8', '1', '2', '4'],
+    correctAnswer: 0,
+    explanation: 'One SO₄ has 4 oxygen atoms. The coefficient 2 doubles it: 2 × 4 = 8 oxygen atoms.',
+  },
+  {
+    id: 'q2l2_q24',
+    question: 'Determine the coefficients that balance this equation: __N₂ + __O₂ → __NO',
+    options: ['1, 1, 2', '1, 1, 1', '2, 2, 2', '1, 2, 2'],
+    correctAnswer: 0,
+    explanation: 'N₂ + O₂ → 2NO gives 2 N and 2 O on both sides.',
+  },
 ];
 
 export const Q2_LEVEL_3_QUIZ: Q2QuizItem[] = [
