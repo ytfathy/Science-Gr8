@@ -577,6 +577,61 @@ export const Q2_LEVEL_2_QUIZ: Q2QuizItem[] = [
     correctAnswer: 0,
     explanation: 'N₂ + O₂ → 2NO gives 2 N and 2 O on both sides.',
   },
+  {
+    id: 'q2l2_q25',
+    question: 'Balance this equation: __Al + __HCl → __H₂ + __AlCl₃',
+    options: ['2, 6, 3, 2', '4, 12, 3, 4', '2, 1, 4, 5', "It's already balanced"],
+    correctAnswer: 0,
+    explanation: '2Al + 6HCl → 3H₂ + 2AlCl₃ gives 2 Al, 6 H and 6 Cl on both sides.',
+  },
+  // W5 homework: Balancing chemical equations
+  {
+    id: 'q2l2_q26',
+    question: 'Which number should go in the blank? Al(NO₃)₃ + __NaOH → Al(OH)₃ + 3NaNO₃',
+    options: ['3', '1', '2', '0'],
+    correctAnswer: 0,
+    explanation: 'The right side has 3 Na (in 3NaNO₃) and 3 OH (in Al(OH)₃), so you need 3NaOH.',
+  },
+  {
+    id: 'q2l2_q27',
+    question: 'What is the little number after an element in a chemical formula called? (Example: H₂)',
+    options: ['Subscript', 'Coefficient', 'Atom', 'Equation'],
+    correctAnswer: 0,
+    explanation: 'A subscript is the small number written after a symbol. It tells how many atoms of that element are in one molecule. A coefficient is the big number in front of a formula.',
+  },
+  {
+    id: 'q2l2_q28',
+    question: 'Balance this equation: HgO → 2Hg + O₂',
+    options: ['2HgO → 2Hg + O₂', 'It is balanced.', '2HgO → Hg + O₂', 'HgO → Hg + 2O₂'],
+    correctAnswer: 0,
+    explanation: 'The right side has 2 Hg and 2 O, so you need 2HgO on the left: 2HgO → 2Hg + O₂.',
+  },
+  {
+    id: 'q2l2_q29',
+    question: 'What is the right part of a chemical equation called? (2H₂ + O₂ → 2H₂O)',
+    options: ['Products', 'Reactants', 'Yields', 'Chemical equation'],
+    correctAnswer: 0,
+    explanation: 'The substances on the right of the arrow are the products. They form from the reactants on the left.',
+  },
+  {
+    id: 'q2l2_q30',
+    question: 'What is the total number of atoms present in 5Na₃PO₄?',
+    options: ['40', '5', '55', '8'],
+    correctAnswer: 0,
+    explanation: 'One Na₃PO₄ has 3 Na + 1 P + 4 O = 8 atoms. Five units: 5 × 8 = 40 atoms.',
+  },
+  {
+    id: 'q2l2_q31',
+    question: 'Which of the following equations is correctly balanced?',
+    options: [
+      '6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂',
+      '12CO₂ + H₂O → C₆H₁₂O₆ + O₂',
+      'CO₂ + H₂O → 3C₆H₁₂O₆ + O₂',
+      'CO₂ + 9H₂O → C₆H₁₂O₆ + O₂',
+    ],
+    correctAnswer: 0,
+    explanation: '6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂ has 6 C, 12 H and 18 O on both sides. This is the photosynthesis equation.',
+  },
 ];
 
 export const Q2_LEVEL_3_QUIZ: Q2QuizItem[] = [
