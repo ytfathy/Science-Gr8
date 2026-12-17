@@ -415,7 +415,7 @@ export const ChemicalEquationsLevel: React.FC<ChemicalEquationsLevelProps> = ({
                       aria-label={`Increase coefficient for ${sp.formula}`}
                       onClick={() => {
                         soundFx.playClick();
-                        setRCoeffs((prev) => prev.map((v, i) => (i === idx ? Math.min(8, v + 1) : v)));
+                        setRCoeffs((prev) => prev.map((v, i) => (i === idx ? Math.min(12, v + 1) : v)));
                       }}
                       className="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-white cursor-pointer"
                     >
@@ -453,7 +453,7 @@ export const ChemicalEquationsLevel: React.FC<ChemicalEquationsLevelProps> = ({
                       aria-label={`Increase coefficient for ${sp.formula}`}
                       onClick={() => {
                         soundFx.playClick();
-                        setPCoeffs((prev) => prev.map((v, i) => (i === idx ? Math.min(8, v + 1) : v)));
+                        setPCoeffs((prev) => prev.map((v, i) => (i === idx ? Math.min(12, v + 1) : v)));
                       }}
                       className="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-white cursor-pointer"
                     >
