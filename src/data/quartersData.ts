@@ -35,9 +35,9 @@ export const QUARTERS_DATA: QuarterInfo[] = [
     label: 'Quarter 2',
     shortLabel: 'Q2',
     title: 'Chemical Processes & Equations',
-    strand: 'Physical Science · Unit 4 · 3 Active Labs',
+    strand: 'Physical & Earth Science · 4 Active Lessons',
     description:
-      'Investigate the Thermite anchor phenomenon, physical vs. chemical changes, chemical formulas and balanced equations, Law of Conservation of Matter, exothermic vs. endothermic thermal systems, lesson video explainer, and interactive lesson assessments.',
+      'Investigate the Thermite anchor phenomenon, physical vs. chemical changes, chemical formulas and balanced equations, Law of Conservation of Matter, exothermic vs. endothermic thermal systems, natural hazards and disasters, lesson video explainer, and interactive lesson assessments.',
     status: 'active',
     accent: 'violet',
   },
@@ -91,11 +91,11 @@ export function getQuarterProgressSummary(
     };
   }
   if (quarterId === 2) {
-    const masteredCount = [1, 2, 3].filter((lvl) => Boolean(q2LevelMastery[lvl])).length;
+    const masteredCount = [1, 2, 3, 4].filter((lvl) => Boolean(q2LevelMastery[lvl])).length;
     return {
       completed: masteredCount,
-      total: 3,
-      label: `${masteredCount} of 3 Lessons Mastered`,
+      total: 4,
+      label: `${masteredCount} of 4 Lessons Mastered`,
     };
   }
   return {

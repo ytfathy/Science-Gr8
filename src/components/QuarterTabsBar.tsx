@@ -26,7 +26,7 @@ export const QuarterTabsBar: React.FC<QuarterTabsBarProps> = ({
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const q1MasteredCount = [1, 2, 3].filter((lvl) => Boolean(levelMastery[lvl])).length;
-  const q2MasteredCount = [1, 2, 3].filter((lvl) => Boolean(q2LevelMastery[lvl])).length;
+  const q2MasteredCount = [1, 2, 3, 4].filter((lvl) => Boolean(q2LevelMastery[lvl])).length;
 
   const getActiveClasses = (id: QuarterId) => {
     switch (id) {
@@ -86,9 +86,10 @@ export const QuarterTabsBar: React.FC<QuarterTabsBarProps> = ({
         const isSelected = activeQuarter === quarter.id;
         const Icon = quarter.status === 'active' ? Layers : Clock;
         const masteredCount = quarter.id === 1 ? q1MasteredCount : quarter.id === 2 ? q2MasteredCount : 0;
+        const lessonCount = quarter.id === 2 ? 4 : 3;
         const sublabel =
           quarter.status === 'active'
-            ? `3 Active Labs · ${masteredCount}/3 Mastered`
+            ? `${lessonCount} Active ${quarter.id === 2 ? 'Lessons' : 'Labs'} · ${masteredCount}/${lessonCount} Mastered`
             : 'Lessons coming soon';
 
         return (
@@ -128,7 +129,7 @@ export const QuarterTabsBar: React.FC<QuarterTabsBarProps> = ({
                 </span>
               </div>
 
-              {quarter.status === 'active' && masteredCount === 3 ? (
+              {quarter.status === 'active' && masteredCount === lessonCount ? (
                 <CheckCircle2
                   className={`w-4 h-4 shrink-0 ${
                     quarter.id === 2 ? 'text-violet-400' : 'text-emerald-400'

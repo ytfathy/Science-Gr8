@@ -7,6 +7,7 @@ import React, { useState, useEffect } from 'react';
 import { X, Search, BookMarked, Sparkles } from 'lucide-react';
 import { NOTEBOOK_ENTRIES } from '../data/notebookData.js';
 import { Q2_NOTEBOOK_ENTRIES } from '../data/chemistryData.js';
+import { HAZARD_NOTES } from '../data/hazardsData.js';
 import { soundFx } from '../utils/audio.js';
 
 interface FieldNotebookModalProps {
@@ -34,11 +35,11 @@ export const FieldNotebookModal: React.FC<FieldNotebookModalProps> = ({
 
   const isQuarter2 = quarter === 2;
   const categories = isQuarter2
-    ? (['All', 'Safety', 'Reactions', 'Equations', 'Thermal', 'Glossary'] as const)
+    ? (['All', 'Safety', 'Reactions', 'Equations', 'Thermal', 'Hazards', 'Glossary'] as const)
     : (['All', 'Botany', 'Genetics', 'Zoology'] as const);
 
   const normalizedEntries = isQuarter2
-    ? Q2_NOTEBOOK_ENTRIES.map((note) => ({
+    ? [...Q2_NOTEBOOK_ENTRIES, ...HAZARD_NOTES].map((note) => ({
         id: note.id,
         level: note.level,
         category: note.category,
@@ -46,7 +47,7 @@ export const FieldNotebookModal: React.FC<FieldNotebookModalProps> = ({
         keyTakeaway: note.keyTakeaway,
         scientificConcept: note.scientificConcept,
         standardText: note.sourceReference,
-        badgeCode: `Unit 4 · L${note.level}`,
+        badgeCode: note.level === 4 ? 'MS-ESS3-2' : `Unit 4 · L${note.level}`,
         icon: note.icon,
       }))
     : NOTEBOOK_ENTRIES.map((note) => ({
@@ -106,7 +107,7 @@ export const FieldNotebookModal: React.FC<FieldNotebookModalProps> = ({
               </div>
               <p className="text-xs text-slate-400">
                 {isQuarter2
-                  ? 'Chemical Processes & Equations — Lab Safety, Reactions, Conservation, Thermal Energy & 17-Term Glossary'
+                  ? 'Chemical Processes & Equations — Lab Safety, Reactions, Conservation, Thermal Energy, Natural Hazards & 17-Term Glossary'
                   : 'Grade 8 Next-Generation Science Standards (NGSS) reference notes & key concepts'}
               </p>
             </div>
@@ -222,7 +223,7 @@ export const FieldNotebookModal: React.FC<FieldNotebookModalProps> = ({
         <div className="px-6 py-3 border-t border-slate-800 bg-slate-950/80 flex items-center justify-between text-xs text-slate-400">
           <span>
             {isQuarter2
-              ? 'Study guide notes aligned with Unit 4: Chemical Processes & Equations.'
+              ? 'Study guide notes aligned with Unit 4: Chemical Processes & Equations, plus Natural Hazards.'
               : 'Explore and complete levels to enrich your field research log.'}
           </span>
           <button

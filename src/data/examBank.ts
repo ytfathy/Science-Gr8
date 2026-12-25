@@ -14,6 +14,7 @@ import { LEVEL_3_QUIZ } from './animalData.js';
 import { MASTER_QUIZ_QUESTIONS } from './masterQuizData.js';
 import { Q2_MASTER_QUIZ_QUESTIONS } from './quarter2MasterQuizData.js';
 import { Q2_LEVEL_1_QUIZ, Q2_LEVEL_2_QUIZ, Q2_LEVEL_3_QUIZ } from './chemistryData.js';
+import { Q2_LEVEL_4_QUIZ } from './hazardsData.js';
 
 export interface ExamLesson {
   id: string;
@@ -29,6 +30,7 @@ export const EXAM_LESSONS: ExamLesson[] = [
   { id: 'q2l1', quarter: 2, title: 'Lesson 1 · Chemical Reactions & Properties', icon: '🧪' },
   { id: 'q2l2', quarter: 2, title: 'Lesson 2 · Chemical Equations & Conservation', icon: '⚖️' },
   { id: 'q2l3', quarter: 2, title: 'Lesson 3 · Thermal Energy & Reaction Rates', icon: '🔥' },
+  { id: 'q2l4', quarter: 2, title: 'Lesson 4 · Natural Hazards & Disasters', icon: '🌍' },
   { id: 'q2rev', quarter: 2, title: 'Unit 4 Review & Sea Turtle Task', icon: '🐢' },
 ];
 
@@ -78,6 +80,7 @@ const SOURCES: Record<string, readonly RawQuestion[][]> = {
   q2l1: [Q2_LEVEL_1_QUIZ, master2(1)],
   q2l2: [Q2_LEVEL_2_QUIZ, master2(2)], // the W2 homework questions are already in Q2_LEVEL_2_QUIZ
   q2l3: [Q2_LEVEL_3_QUIZ, master2(3)],
+  q2l4: [Q2_LEVEL_4_QUIZ],
   q2rev: [master2(4)],
 };
 

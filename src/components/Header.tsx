@@ -22,7 +22,7 @@ import { QuarterId } from '../data/quartersData.js';
 
 interface HeaderProps {
   activeQuarter: QuarterId;
-  currentLevel: number; // 0 = Home, 1..3 = Active Quarter Levels
+  currentLevel: number; // 0 = Home, 1..4 = Active Quarter Levels
   onSelectLevel: (lvl: number) => void;
   totalPoints: number;
   levelScores: Record<number, number>;
@@ -64,6 +64,7 @@ export const Header: React.FC<HeaderProps> = ({
         { num: 1, title: 'Chemical Reactions', short: 'L1: Reactions' },
         { num: 2, title: 'Chemical Equations', short: 'L2: Equations' },
         { num: 3, title: 'Thermal Energy & Processes', short: 'L3: Thermal' },
+        { num: 4, title: 'Natural Hazards & Disasters', short: 'L4: Hazards' },
       ]
     : [
         { num: 1, title: 'Plant Reproduction', short: 'L1: Plants' },
@@ -102,7 +103,7 @@ export const Header: React.FC<HeaderProps> = ({
                   isQuarter2 ? 'text-violet-300' : 'text-emerald-400'
                 }`}
               >
-                {isQuarter2 ? 'Quarter 2 · Physical Science' : 'Grade 8 Science'}
+                {isQuarter2 ? 'Quarter 2 Science' : 'Grade 8 Science'}
               </div>
               <h1 className="text-sm sm:text-lg font-extrabold tracking-tight text-white group-hover:text-emerald-300 transition whitespace-nowrap truncate">
                 Science Explorer
@@ -137,6 +138,8 @@ export const Header: React.FC<HeaderProps> = ({
             return (
               <button
                 key={lvl.num}
+                title={lvl.title}
+                aria-label={lvl.title}
                 onClick={() => {
                   soundFx.playClick();
                   onSelectLevel(lvl.num);
@@ -149,7 +152,11 @@ export const Header: React.FC<HeaderProps> = ({
                     : 'text-slate-300 hover:text-white hover:bg-slate-700/50'
                 }`}
               >
-                <span>{lvl.short}</span>
+                {/* Quarter 2 has four levels: show only "L1" to "L4" until there is room for the names */}
+                <span>
+                  {isQuarter2 ? lvl.short.slice(0, 2) : lvl.short}
+                  {isQuarter2 && <span className="hidden xl:inline">{lvl.short.slice(2)}</span>}
+                </span>
                 {isMastered && (
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-300 fill-emerald-950" />
                 )}

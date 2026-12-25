@@ -195,8 +195,8 @@ test('getQuarterProgressSummary computes Quarter 1 and Quarter 2 mastery and Com
 
   const q2 = getQuarterProgressSummary(2, { 1: true, 2: true, 3: true }, { 1: true, 2: false, 3: false });
   assert.equal(q2.completed, 1);
-  assert.equal(q2.total, 3);
-  assert.equal(q2.label, '1 of 3 Lessons Mastered');
+  assert.equal(q2.total, 4);
+  assert.equal(q2.label, '1 of 4 Lessons Mastered');
 
   const q3 = getQuarterProgressSummary(3, { 1: true }, { 1: true });
   assert.equal(q3.completed, 0);

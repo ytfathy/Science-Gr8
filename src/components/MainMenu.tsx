@@ -20,6 +20,7 @@ import {
   Flame,
   Atom,
   Thermometer,
+  Tornado,
 } from 'lucide-react';
 import { soundFx } from '../utils/audio.js';
 import {
@@ -84,6 +85,9 @@ export const MainMenu: React.FC<MainMenuProps> = ({
         } else if (e.key === '3') {
           soundFx.playClick();
           onStartLevel(3);
+        } else if (e.key === '4' && activeQuarter === 2) {
+          soundFx.playClick();
+          onStartLevel(4);
         } else if (e.key.toLowerCase() === 'q' && activeQuarter === 1) {
           soundFx.playClick();
           onOpenMasterQuiz();
@@ -208,6 +212,24 @@ export const MainMenu: React.FC<MainMenuProps> = ({
         'Reaction Rate Lab: 18 °C (71 s) → 34 °C → 68 °C (21 s)',
         'Save the Sea Turtle Eggs! Incubator Decision Matrix',
         'Haber–Bosch Cooling Jackets (N₂ + 3H₂ → 2NH₃)',
+      ],
+    },
+    {
+      num: 4,
+      badge: 'Level 4: Hazards',
+      icon: <Tornado className="w-6 h-6 text-sky-400" />,
+      borderColor: 'hover:border-sky-500/70',
+      title: 'Natural Hazards & Natural Disasters',
+      subtitle: 'Compare geologic and weather hazards, read world disaster data, and explain when a hazard becomes a disaster.',
+      bannerGradient: 'from-sky-950 via-slate-900 to-slate-950',
+      formulaSnippet: 'Floods 43% · Storms 28%',
+      visualCaption: 'World disasters, 1995–2015',
+      topics: [
+        'Natural Hazard vs. Natural Disaster',
+        'Geologic Hazards: Earthquakes, Tsunamis & Volcanoes',
+        'Weather & Climate Hazards: Storms, Floods & Droughts',
+        'World Disaster Data Table (1995–2015)',
+        '20-Question Quiz + 5 Writing Questions',
       ],
     },
   ];
@@ -574,8 +596,8 @@ export const MainMenu: React.FC<MainMenuProps> = ({
                 </div>
               </div>
 
-              {/* Quarter 2: All 3 Interactive Level Cards */}
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+              {/* Quarter 2: All 4 Interactive Level Cards */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
                 {q2Levels.map((lvl) => {
                   const isMastered = q2LevelMastery[lvl.num];
                   const score = q2LevelScores[lvl.num] || 0;
@@ -632,10 +654,10 @@ export const MainMenu: React.FC<MainMenuProps> = ({
                           <div className="text-[11px] text-slate-300/80 mt-1">{lvl.visualCaption}</div>
                           <div className="absolute bottom-2 left-2 right-2 flex items-center justify-between text-[10px] font-medium text-slate-300">
                             <span className="bg-slate-900/80 px-2 py-0.5 rounded backdrop-blur-sm border border-slate-700">
-                              Unit 4 Study Guide
+                              {lvl.num === 4 ? 'MS-ESS3-2' : 'Unit 4 Study Guide'}
                             </span>
                             <span className="text-violet-300 flex items-center gap-1">
-                              🎬 Video &amp; Virtual Lab
+                              {lvl.num === 4 ? '📊 Notes & Data' : '🎬 Video & Virtual Lab'}
                             </span>
                           </div>
                         </div>
@@ -806,7 +828,7 @@ export const MainMenu: React.FC<MainMenuProps> = ({
 
         {/* Hotkey hint bar */}
         <div className="flex items-center gap-2 font-mono text-[11px] text-slate-500">
-          <span className="bg-slate-800 text-slate-300 px-1.5 py-0.5 rounded border border-slate-700">1-3</span>{' '}
+          <span className="bg-slate-800 text-slate-300 px-1.5 py-0.5 rounded border border-slate-700">{isQuarter2 ? '1-4' : '1-3'}</span>{' '}
           Levels
           {isQuarter1 && (
             <>

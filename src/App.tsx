@@ -12,6 +12,7 @@ import { AnimalReproductionLevel } from './components/levels/AnimalReproductionL
 import { ChemicalReactionsLevel } from './components/levels/ChemicalReactionsLevel.js';
 import { ChemicalEquationsLevel } from './components/levels/ChemicalEquationsLevel.js';
 import { ThermalEnergyLevel } from './components/levels/ThermalEnergyLevel.js';
+import { NaturalHazardsLevel } from './components/levels/NaturalHazardsLevel.js';
 import { FieldNotebookModal } from './components/FieldNotebookModal.js';
 import { CertificateModal } from './components/CertificateModal.js';
 import { MasterQuizModal } from './components/MasterQuizModal.js';
@@ -31,7 +32,7 @@ export default function App() {
     return stored || 1;
   });
 
-  // Navigation: 0 = Main Menu (Quarter Overview), 1..3 = Active Quarter Levels
+  // Navigation: 0 = Main Menu (Quarter Overview), 1..3 (1..4 in Quarter 2) = Active Quarter Levels
   const [currentLevel, setCurrentLevel] = useState<number>(0);
 
   // Modals
@@ -127,6 +128,8 @@ export default function App() {
     } else if (params.get('level') === '3') {
       setActiveQuarter(targetQuarter === 2 ? 2 : 1);
       setCurrentLevel(3);
+    } else if (params.get('level') === '4' && targetQuarter === 2) {
+      setCurrentLevel(4);
     }
   }, []);
 
@@ -351,7 +354,7 @@ export default function App() {
               </button>
               <span className="text-slate-400">
                 Active Term: <strong className="text-slate-200">Quarter {modalQuarter}</strong> · Level {currentLevel}{' '}
-                of 3
+                of {modalQuarter === 2 ? 4 : 3}
               </span>
             </div>
             <QuarterTabsBar
@@ -420,6 +423,14 @@ export default function App() {
             onCompleteQuiz={handleCompleteQ2Quiz}
             onNarrate={handleNarrate}
             onSimulationComplete={handleSimulationComplete}
+          />
+        )}
+
+        {activeQuarter === 2 && currentLevel === 4 && (
+          <NaturalHazardsLevel
+            onAwardPoints={handleAwardPoints}
+            onCompleteQuiz={handleCompleteQ2Quiz}
+            onNarrate={handleNarrate}
           />
         )}
       </main>
